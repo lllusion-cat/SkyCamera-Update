@@ -1,9 +1,21 @@
-# SkyCamera Update
+# SkyCamera · 光遇相机
 
-Public release assets and update manifests for SkyCamera (Windows x64).
+光遇相机 Windows x64 版本的公开下载与增量更新仓库。程序源码在独立的私有仓库维护，这里提供发行附件、更新清单及使用说明。
 
-Download the complete win-x64 ZIP from Releases and extract all files before launching SkyCamera.exe.
+## 下载与启动
 
-Update manifest: https://github.com/lllusion-cat/SkyCamera-Update/releases/latest/download/version.json
+1. 打开 **[最新版本下载页](https://github.com/lllusion-cat/SkyCamera-Update/releases/latest)**。
+2. 在 Assets 中选择 **`SkyCamera-<版本号>-win-x64.zip` 完整安装包**。
+3. 将 ZIP 中的所有文件解压到同一个目录，运行 `SkyCamera.exe`。请保留解压后的目录结构。
 
-Source code is maintained in a separate private repository. This repository contains distribution metadata and release attachments.
+已有版本可在程序设置中点击“检查更新”，发现新版本后点击“下载并安装”。
+
+## 为什么附件里有很多 `.bin`？
+
+程序采用文件级增量更新：`version.json` 列出目标版本的文件路径、大小、SHA-256 和下载地址；`file-<SHA256>.bin` 保存对应文件的内容。客户端检查本地文件后，只下载发生变化、缺失或校验不符的文件。
+
+**普通用户只需下载完整安装 ZIP，无需手动下载 `.bin`。** 这些附件供自动更新使用，删除会使现有客户端的增量更新失败。GitHub 自动生成的 `Source code` 压缩包也不是程序安装包。
+
+更多安装、在线更新、离线更新及附件说明见 **[中文介绍](中文介绍.md)**。
+
+更新清单固定入口：[version.json](https://github.com/lllusion-cat/SkyCamera-Update/releases/latest/download/version.json)。清单托管于公开 Release 附件中。
